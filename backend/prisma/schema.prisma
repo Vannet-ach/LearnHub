@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// 1. EXISTING MODELS (រក្សាទុក និងបន្ថែម Relations ថ្មី)
+// ==========================================
+
+model User {
+  user_id      Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  password     String
+  role         String        @default("USER")
+  courses      Course[]
+  enrollments  Enrollment[]
+  progress     Progress[]
+  quizAttempts QuizAttempt[]
+  reviews      Review[]
+  certificates Certificate[]
+  payments     Payment[]
+}
+
+model Category {
+  category_id Int      @id @default(autoincrement())
+  name        String   @unique
+  description String   @default("")
+  courses     Course[]
+}
+
+model Course {
+  course_id    Int           @id @default(autoincrement())
+  title        String
+  description  String        @default("")
+  image_url    String        @default("")
+  price        Decimal       @default(0.00) @db.Decimal(10, 2) // 0.00 = ឥតគិតថ្លៃ
+  user_id      Int
+  category_id  Int?          // Optional ដើម្បីកុំឱ្យប៉ះពាល់ទិន្នន័យចាស់
+  user         User          @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  category     Category?     @relation(fields: [category_id], references: [category_id], onDelete: SetNull)
+  lessons      Lesson[]
+  enrollments  Enrollment[]
+  reviews      Review[]
+  certificates Certificate[]
+  payments     Payment[]
+}
+
+model Lesson {
+  lesson_id    Int        @id @default(autoincrement())
+  title        String
+  video_url    String     @default("")
+  lesson_order Int        @default(1)
+  course_id    Int
+  course       Course     @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+  quizzes      Quiz[]
+  progress     Progress[]
+}
+
+model Enrollment {
+  enrollment_id Int      @id @default(autoincrement())
+  user_id       Int
+  course_id     Int
+  enrolled_at   DateTime @default(now())
+  user          User     @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  course        Course   @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+
+  @@unique([user_id, course_id])
+}
+
+model Progress {
+  progress_id Int    @id @default(autoincrement())
+  user_id     Int
+  lesson_id   Int
+  status      String @default("COMPLETED")
+  user        User   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  lesson      Lesson @relation(fields: [lesson_id], references: [lesson_id], onDelete: Cascade)
+
+  @@unique([user_id, lesson_id])
+}
+
+model Quiz {
+  quiz_id             Int                 @id @default(autoincrement())
+  lesson_id           Int
+  question            String
+  lesson              Lesson              @relation(fields: [lesson_id], references: [lesson_id], onDelete: Cascade)
+  answers             Answer[]
+  quizAttemptAnswers  QuizAttemptAnswer[]
+}
+
+model Answer {
+  answer_id          Int                 @id @default(autoincrement())
+  quiz_id            Int
+  answer             String
+  is_correct         Boolean             @default(false)
+  quiz               Quiz                @relation(fields: [quiz_id], references: [quiz_id], onDelete: Cascade)
+  quizAttemptAnswers QuizAttemptAnswer[]
+}
+
+// ==========================================
+// 2. NEW MODELS (តារាងថ្មីទាំង 6)
+// ==========================================
+
+model QuizAttempt {
+  attempt_id   Int                 @id @default(autoincrement())
+  user_id      Int
+  lesson_id    Int
+  score        Int                 @default(0) // ពិន្ទុដែលបាន (ឧ. 80 ឬ ចំនួនសំណួរត្រូវ)
+  total_quiz   Int                 @default(0) // ចំនួនសំណួរសរុប
+  passed       Boolean             @default(false)
+  attempted_at DateTime            @default(now())
+  user         User                @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  answers      QuizAttemptAnswer[]
+}
+
+model QuizAttemptAnswer {
+  id          Int         @id @default(autoincrement())
+  attempt_id  Int
+  quiz_id     Int
+  answer_id   Int
+  is_correct  Boolean     @default(false)
+  attempt     QuizAttempt @relation(fields: [attempt_id], references: [attempt_id], onDelete: Cascade)
+  quiz        Quiz        @relation(fields: [quiz_id], references: [quiz_id], onDelete: Cascade)
+  answer      Answer      @relation(fields: [answer_id], references: [answer_id], onDelete: Cascade)
+
+  @@unique([attempt_id, quiz_id]) // ក្នុង ១ លើកនៃការប្រឡង សំណួរ ១ ឆ្លើយបាន ១ ដង
+}
+
+model Review {
+  review_id  Int      @id @default(autoincrement())
+  user_id    Int
+  course_id  Int
+  rating     Int      // 1 ដល់ 5 ផ្កាយ
+  comment    String   @default("")
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  course     Course   @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+
+  @@unique([user_id, course_id]) // សិស្សម្នាក់ Review វគ្គដដែលបានតែ ១ ដង
+}
+
+model Certificate {
+  certificate_id   Int      @id @default(autoincrement())
+  user_id          Int
+  course_id        Int
+  certificate_code String   @unique // លេខកូដវិញ្ញាបនបត្រ (ឧ. LH-2026-XXXX)
+  issued_at        DateTime @default(now())
+  user             User     @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  course           Course   @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+
+  @@unique([user_id, course_id]) // សិស្សម្នាក់ទទួលបានវិញ្ញាបនបត្រ ១ ក្នុង ១ វគ្គ
+}
+
+model Payment {
+  payment_id     Int      @id @default(autoincrement())
+  user_id        Int
+  course_id      Int
+  amount         Decimal  @db.Decimal(10, 2)
+  currency       String   @default("USD")
+  payment_method String   @default("KHQR") // ឧ. KHQR, ABA, CARD
+  status         String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  transaction_id String?  @unique
+  paid_at        DateTime @default(now())
+  user           User     @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  course         Course   @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+}
