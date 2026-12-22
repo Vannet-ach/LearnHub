@@ -19,7 +19,7 @@ import paymentsRouter from "./Router/payment.js";
 
 const app = express();
 
-// ១. អនុញ្ញាតឱ្យទាំង localhost និង Vercel ភ្ជាប់មកបាន (Fix CORS)
+// ១. អនុញ្ញាតឱ្យទាំង localhost និងគ្រប់ Vercel URL (Production & Preview) ភ្ជាប់មកបាន
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
@@ -29,7 +29,17 @@ const allowedOrigins = [
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      // អនុញ្ញាត Postman/curl (គ្មាន origin), allowedOrigins, ឬគ្រប់ *.vercel.app
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith(".vercel.app")
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
