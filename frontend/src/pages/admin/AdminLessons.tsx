@@ -154,7 +154,8 @@ export default function AdminLessons() {
                   {cl.length === 0 ? (
                     <div className="px-5 py-6 text-center text-sm text-gray-400">No lessons yet. <button onClick={() => openCreate(course.course_id)} className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Add one</button></div>
                   ) : (
-                    <table className="w-full text-sm border-collapse">
+                    <div className="w-full overflow-x-auto">
+                    <table className="w-full min-w-130 text-sm border-collapse">
                       <thead className="bg-gray-50 dark:bg-gray-800/50">
                         <tr>{["#","Title","Video","Quiz","Actions"].map(h => <th key={h} className="px-5 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{h}</th>)}</tr>
                       </thead>
@@ -178,6 +179,7 @@ export default function AdminLessons() {
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   )}
                 </div>
               )}

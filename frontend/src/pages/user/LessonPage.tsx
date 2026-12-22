@@ -162,8 +162,8 @@ export default function LessonPage() {
                     No video uploaded for this lesson yet.
                   </div>
                 )}
-                <div className="p-5 flex items-center justify-between gap-4">
-                  <div>
+                <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="min-w-0">
                     <p className="text-xs text-gray-400">Lesson {activeLesson.lesson_order}</p>
                     <h2 className="text-lg font-bold text-gray-900 dark:text-white">
                       {activeLesson.title}

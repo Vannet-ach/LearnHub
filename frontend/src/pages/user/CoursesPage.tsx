@@ -146,7 +146,7 @@ export default function CoursesPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-2xl bg-linear-to-r from-indigo-600 to-purple-600 p-6 text-white shadow-lg">
+      <div className="rounded-2xl bg-linear-to-r from-indigo-600 to-purple-600 p-4 sm:p-6 text-white shadow-lg">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <h1 className="text-2xl font-bold">Explore Courses</h1>
@@ -221,7 +221,7 @@ export default function CoursesPage() {
                 ✕
               </button>
             </div>
-            <div className="px-6 py-5 space-y-4">
+            <div className="px-4 sm:px-6 py-5 space-y-4">
               <div className="space-y-3">
                 <div>
                   <label className={lbl}>Your rating</label>

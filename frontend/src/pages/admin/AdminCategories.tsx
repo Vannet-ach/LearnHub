@@ -70,7 +70,7 @@ export default function AdminCategories() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Categories</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -145,58 +145,60 @@ export default function AdminCategories() {
         </div>
       ) : (
         <div className={`${card} overflow-hidden`}>
-          <table className="w-full text-sm border-collapse">
-            <thead className="border-b border-gray-100 dark:border-gray-800">
-              <tr>
-                {["Name", "Description", "Courses", "Actions"].map((h) => (
-                  <th
-                    key={h}
-                    className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-              {categories.map((cat) => (
-                <tr key={cat.category_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                  <td className="px-5 py-3.5 font-semibold text-gray-900 dark:text-gray-100">
-                    🏷️ {cat.name}
-                  </td>
-                  <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
-                    {cat.description || "—"}
-                  </td>
-                  <td className="px-5 py-3.5 text-gray-600 dark:text-gray-300">
-                    {cat.courses?.length ?? 0}
-                  </td>
-                  <td className="px-5 py-3.5">
-                    <div className="flex gap-3">
-                      <button
-                        onClick={() => openEdit(cat)}
-                        className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(cat.category_id)}
-                        className="text-xs text-red-500 hover:underline font-medium"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {categories.length === 0 && (
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-130 text-sm border-collapse">
+              <thead className="border-b border-gray-100 dark:border-gray-800">
                 <tr>
-                  <td colSpan={4} className="text-center text-gray-400 py-12">
-                    No categories yet
-                  </td>
+                  {["Name", "Description", "Courses", "Actions"].map((h) => (
+                    <th
+                      key={h}
+                      className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                    >
+                      {h}
+                    </th>
+                  ))}
                 </tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                {categories.map((cat) => (
+                  <tr key={cat.category_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                    <td className="px-5 py-3.5 font-semibold text-gray-900 dark:text-gray-100">
+                      🏷️ {cat.name}
+                    </td>
+                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                      {cat.description || "—"}
+                    </td>
+                    <td className="px-5 py-3.5 text-gray-600 dark:text-gray-300">
+                      {cat.courses?.length ?? 0}
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => openEdit(cat)}
+                          className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => handleDelete(cat.category_id)}
+                          className="text-xs text-red-500 hover:underline font-medium"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {categories.length === 0 && (
+                  <tr>
+                    <td colSpan={4} className="text-center text-gray-400 py-12">
+                      No categories yet
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

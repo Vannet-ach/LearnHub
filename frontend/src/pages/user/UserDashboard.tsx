@@ -117,7 +117,7 @@ export default function UserDashboard() {
   return (
     <div className="space-y-6">
       {/* 1. Welcome Hero & Continue Learning */}
-      <div className="rounded-2xl bg-linear-to-r from-indigo-600 via-purple-600 to-indigo-700 p-6 text-white shadow-lg">
+      <div className="rounded-2xl bg-linear-to-r from-indigo-600 via-purple-600 to-indigo-700 p-4 sm:p-6 text-white shadow-lg">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1">
             <p className="text-xs font-medium uppercase tracking-wider text-indigo-200">
@@ -169,7 +169,7 @@ export default function UserDashboard() {
       </div>
 
       {/* 2. Stats Grid */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((s, i) => (
           <div
             key={i}

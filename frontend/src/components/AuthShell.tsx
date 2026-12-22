@@ -7,7 +7,7 @@ export default function AuthShell({ mode, children }: Props) {
   const login = mode === "login";
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-[#1b1b1b]">
-      <div className={`w-full max-w-3xl md:min-h-[30rem] flex flex-col rounded-3xl overflow-hidden bg-white dark:bg-gray-900 shadow-2xl ${login ? "md:flex-row" : "md:flex-row-reverse"}`}>
+      <div className={`w-full max-w-3xl md:min-h-120 flex flex-col rounded-3xl overflow-hidden bg-white dark:bg-gray-900 shadow-2xl ${login ? "md:flex-row" : "md:flex-row-reverse"}`}>
         <div className="md:w-1/2 p-8 md:p-10 flex flex-col justify-center text-center [&_label]:sr-only [&_input]:bg-gray-100 [&_input]:border-transparent dark:[&_input]:bg-gray-800">
           {children}
         </div>

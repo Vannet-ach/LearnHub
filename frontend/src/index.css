@@ -1,10 +1,32 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ពង្រីកទំហំអក្សរទូទាំងគេហទំព័រ (Default គឺ 16px → ប្តូរទៅ 18px) */
+/* ទំហំអក្សរសមល្មមលើទូរស័ព្ទ (16px) និងធំស្អាតលើកុំព្យូទ័រ (18px) */
 html {
-  font-size: 20px;
+  font-size: 16px;
 }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  font-family: "Inter", "Noto Sans Khmer", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+
 @media print {
   @page {
     size: landscape;

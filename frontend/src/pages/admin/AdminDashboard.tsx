@@ -34,7 +34,7 @@ export default function AdminDashboard() {
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Platform statistics</p>
       </div>
 
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((s, i) => (
           <div key={i} className={`${card} p-5 flex items-center gap-4`}>
             <div className={`w-11 h-11 rounded-xl ${s.bg} flex items-center justify-center text-xl shrink-0`}>{s.icon}</div>

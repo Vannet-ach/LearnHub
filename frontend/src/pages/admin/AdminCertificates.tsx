@@ -69,14 +69,14 @@ export default function AdminCertificates() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Certificates</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             {certificates.length} certificates issued
           </p>
         </div>
-        <button onClick={openIssue} className={btnPrimary}>+ Issue certificate</button>
+        <button onClick={openIssue} className={btnPrimary + " w-full sm:w-auto"}>+ Issue certificate</button>
       </div>
 
       {error && (
@@ -88,8 +88,8 @@ export default function AdminCertificates() {
 
       {showForm && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xl w-full max-w-md">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xl w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-800">
               <h2 className="font-bold text-gray-900 dark:text-white">Issue Certificate</h2>
               <button
                 onClick={() => setShowForm(false)}
@@ -98,7 +98,7 @@ export default function AdminCertificates() {
                 ✕
               </button>
             </div>
-            <div className="px-6 py-5 space-y-4">
+            <div className="px-4 sm:px-6 py-5 space-y-4">
               <div>
                 <label className={lbl}>Student *</label>
                 <select
@@ -130,7 +130,7 @@ export default function AdminCertificates() {
                 </select>
               </div>
             </div>
-            <div className="flex gap-3 px-6 pb-6">
+            <div className="flex gap-3 px-4 sm:px-6 pb-6">
               <button onClick={() => setShowForm(false)} className={btnGhost + " flex-1"}>
                 Cancel
               </button>
@@ -151,58 +151,95 @@ export default function AdminCertificates() {
           <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
-        <div className={`${card} overflow-hidden`}>
-          <table className="w-full text-sm border-collapse">
-            <thead className="border-b border-gray-100 dark:border-gray-800">
-              <tr>
-                {["Code", "Student", "Course", "Issued Date", "Actions"].map((h) => (
-                  <th
-                    key={h}
-                    className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-              {certificates.map((cert) => (
-                <tr key={cert.certificate_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                  <td className="px-5 py-3.5">
-                    <span className={badge("blue")}>{cert.certificate_code}</span>
-                  </td>
-                  <td className="px-5 py-3.5">
-                    <p className="font-semibold text-gray-900 dark:text-gray-100">
+        <>
+          <div className="sm:hidden space-y-3">
+            {certificates.map((cert) => (
+              <div key={cert.certificate_id} className={`${card} p-4 space-y-3`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-gray-900 dark:text-gray-100 truncate">
                       {cert.user?.name ?? `User #${cert.user_id}`}
                     </p>
-                    <p className="text-xs text-gray-400">{cert.user?.email}</p>
-                  </td>
-                  <td className="px-5 py-3.5 text-gray-700 dark:text-gray-300">
-                    🎓 {cert.course?.title ?? `Course #${cert.course_id}`}
-                  </td>
-                  <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                    <p className="text-xs text-gray-400 truncate">{cert.user?.email}</p>
+                  </div>
+                  <span className={badge("blue") + " shrink-0"}>{cert.certificate_code}</span>
+                </div>
+                <div className="text-sm text-gray-700 dark:text-gray-300">
+                  🎓 {cert.course?.title ?? `Course #${cert.course_id}`}
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
                     {new Date(cert.issued_at).toLocaleDateString()}
-                  </td>
-                  <td className="px-5 py-3.5">
-                    <button
-                      onClick={() => handleDelete(cert.certificate_id)}
-                      className="text-xs text-red-500 hover:underline font-medium"
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))}
-              {certificates.length === 0 && (
+                  </span>
+                  <button
+                    onClick={() => handleDelete(cert.certificate_id)}
+                    className="text-xs text-red-500 font-medium px-2 py-1"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+            {certificates.length === 0 && (
+              <div className={`${card} text-center text-gray-400 py-12`}>No certificates issued yet</div>
+            )}
+          </div>
+
+          <div className={`${card} hidden sm:block overflow-hidden`}>
+            <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[600px] text-sm border-collapse">
+              <thead className="border-b border-gray-100 dark:border-gray-800">
                 <tr>
-                  <td colSpan={5} className="text-center text-gray-400 py-12">
-                    No certificates issued yet
-                  </td>
+                  {["Code", "Student", "Course", "Issued Date", "Actions"].map((h) => (
+                    <th
+                      key={h}
+                      className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                    >
+                      {h}
+                    </th>
+                  ))}
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                {certificates.map((cert) => (
+                  <tr key={cert.certificate_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                    <td className="px-5 py-3.5">
+                      <span className={badge("blue")}>{cert.certificate_code}</span>
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <p className="font-semibold text-gray-900 dark:text-gray-100">
+                        {cert.user?.name ?? `User #${cert.user_id}`}
+                      </p>
+                      <p className="text-xs text-gray-400">{cert.user?.email}</p>
+                    </td>
+                    <td className="px-5 py-3.5 text-gray-700 dark:text-gray-300">
+                      🎓 {cert.course?.title ?? `Course #${cert.course_id}`}
+                    </td>
+                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                      {new Date(cert.issued_at).toLocaleDateString()}
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <button
+                        onClick={() => handleDelete(cert.certificate_id)}
+                        className="text-xs text-red-500 hover:underline font-medium"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {certificates.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="text-center text-gray-400 py-12">
+                      No certificates issued yet
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );

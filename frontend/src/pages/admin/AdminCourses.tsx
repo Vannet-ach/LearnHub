@@ -157,7 +157,7 @@ export default function AdminCourses() {
                 ✕
               </button>
             </div>
-            <div className="px-6 py-5 space-y-4">
+            <div className="px-4 sm:px-6 py-5 space-y-4">
               <div>
                 <label className={lbl}>Course title *</label>
                 <input
@@ -169,7 +169,7 @@ export default function AdminCourses() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={lbl}>Category</label>
                   <select
@@ -293,7 +293,7 @@ export default function AdminCourses() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <div className={`w-full h-full bg-gradient-to-br ${GRADS[i % GRADS.length]} flex items-center justify-center`}>
+                    <div className={`w-full h-full bg-linear-to-br ${GRADS[i % GRADS.length]} flex items-center justify-center`}>
                       <span className="text-5xl opacity-70">📘</span>
                     </div>
                   )}
@@ -309,7 +309,7 @@ export default function AdminCourses() {
                     <h3 className="font-bold text-gray-900 dark:text-white text-sm truncate">{c.title}</h3>
                     {catName && <span className={badge("blue")}>{catName}</span>}
                   </div>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 line-clamp-2 min-h-[2rem] mb-4">
+                  <p className="text-xs text-gray-400 dark:text-gray-500 line-clamp-2 min-h-8 mb-4">
                     {c.description || "No description."}
                   </p>
                   <div className="flex gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">

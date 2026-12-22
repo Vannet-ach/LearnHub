@@ -22,14 +22,13 @@ export default function CertificateModal({
   });
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
       <div className="w-full max-w-4xl space-y-4">
         {/* Printable Certificate Canvas */}
         <div
           id="certificate-print-area"
           className="relative w-full aspect-[1.414/1] bg-linear-to-r from-[#cfe5f8] via-[#f2f8fd] to-white shadow-2xl overflow-hidden text-slate-900 select-none"
         >
-          {/* Decorative Top-Right Geometric Shapes */}
           <div className="pointer-events-none absolute -top-24 right-24 w-56 h-56 rounded-[3rem] rotate-45 bg-[#d9eaf8]/70" />
           <div className="pointer-events-none absolute -top-20 -right-10 w-64 h-64 rounded-[3.2rem] rotate-45 bg-linear-to-bl from-[#4a90d2]/75 to-[#8ec1eb]/45" />
           <div className="pointer-events-none absolute top-12 -right-24 w-48 h-48 rounded-[2.5rem] rotate-45 bg-[#b8d8f3]/60" />
@@ -39,13 +38,13 @@ export default function CertificateModal({
           <div className="pointer-events-none absolute -bottom-24 -left-10 w-44 h-36 rounded-[2.5rem] -rotate-12 bg-[#125eb3]/90" />
 
           {/* Main Content */}
-          <div className="relative z-10 h-full flex flex-col justify-between px-10 sm:px-16 py-8 sm:py-12">
+          <div className="relative z-10 h-full flex flex-col justify-between px-4 sm:px-16 py-4 sm:py-12">
             {/* Top Brand Header */}
             <div className="flex items-center gap-2.5">
               {/* Two-diamond logo mark */}
               <div className="flex items-center">
-                <span className="w-3.5 h-3.5 bg-slate-900 rotate-45 inline-block rounded-[2px]" />
-                <span className="w-3.5 h-3.5 bg-slate-900 rotate-45 inline-block -ml-1 rounded-[2px]" />
+                <span className="w-3.5 h-3.5 bg-slate-900 rotate-45 inline-block rounded-xs" />
+                <span className="w-3.5 h-3.5 bg-slate-900 rotate-45 inline-block -ml-1 rounded-xs" />
               </div>
               <span className="text-xs sm:text-sm tracking-[0.15em] uppercase text-slate-700">
                 LEARN<strong className="font-extrabold text-slate-900">HUB</strong>
@@ -55,7 +54,7 @@ export default function CertificateModal({
             {/* Middle Section: Title + Award Badge */}
             <div className="flex items-start justify-between gap-6 my-auto">
               <div className="space-y-2 sm:space-y-3 max-w-xl">
-                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#1e48d5] leading-none">
+                <h1 className="text-2xl sm:text-6xl font-extrabold tracking-tight text-[#1e48d5] leading-none">
                   Certificate
                 </h1>
                 <div className="space-y-0.5 pt-1">
@@ -68,7 +67,7 @@ export default function CertificateModal({
                 </div>
 
                 {/* Student Name */}
-                <h2 className="text-2xl sm:text-4xl font-bold text-[#1e48d5] pt-3 sm:pt-5">
+                <h2 className="text-lg sm:text-4xl font-bold text-[#1e48d5] pt-2 sm:pt-5 truncate">
                   {studentName}
                 </h2>
 
@@ -132,7 +131,7 @@ export default function CertificateModal({
                 </div>
               </div>
 
-              <div className="flex flex-col items-center">
+              <div className="hidden sm:flex flex-col items-center">
                 {/* Stylized Signature SVG */}
                 <svg
                   viewBox="0 0 180 60"

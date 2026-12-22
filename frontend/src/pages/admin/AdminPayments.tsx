@@ -69,77 +69,79 @@ export default function AdminPayments() {
         </div>
       ) : (
         <div className={`${card} overflow-hidden`}>
-          <table className="w-full text-sm border-collapse">
-            <thead className="border-b border-gray-100 dark:border-gray-800">
-              <tr>
-                {["Student", "Course", "Amount", "Method", "Status", "Actions"].map((h) => (
-                  <th
-                    key={h}
-                    className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-              {payments.map((pay) => (
-                <tr key={pay.payment_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                  <td className="px-5 py-3.5">
-                    <p className="font-semibold text-gray-900 dark:text-gray-100">
-                      {pay.user?.name ?? `User #${pay.user_id}`}
-                    </p>
-                    <p className="text-xs text-gray-400">{pay.user?.email}</p>
-                  </td>
-                  <td className="px-5 py-3.5 text-gray-700 dark:text-gray-300">
-                    {pay.course?.title ?? `Course #${pay.course_id}`}
-                  </td>
-                  <td className="px-5 py-3.5 font-semibold text-gray-900 dark:text-gray-100">
-                    {Number(pay.amount).toFixed(2)} {pay.currency}
-                  </td>
-                  <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
-                    {pay.payment_method}
-                  </td>
-                  <td className="px-5 py-3.5">
-                    <span className={badge(statusColor(pay.status))}>{pay.status}</span>
-                  </td>
-                  <td className="px-5 py-3.5">
-                    <div className="flex gap-2">
-                      {pay.status !== "COMPLETED" && (
-                        <button
-                          onClick={() => updateStatus(pay.payment_id, "COMPLETED")}
-                          className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
-                        >
-                          Approve
-                        </button>
-                      )}
-                      {pay.status === "PENDING" && (
-                        <button
-                          onClick={() => updateStatus(pay.payment_id, "FAILED")}
-                          className="text-xs text-amber-600 dark:text-amber-400 hover:underline font-medium"
-                        >
-                          Fail
-                        </button>
-                      )}
-                      <button
-                        onClick={() => handleDelete(pay.payment_id)}
-                        className="text-xs text-red-500 hover:underline font-medium"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {payments.length === 0 && (
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-160 text-sm border-collapse">
+              <thead className="border-b border-gray-100 dark:border-gray-800">
                 <tr>
-                  <td colSpan={6} className="text-center text-gray-400 py-12">
-                    No payments yet
-                  </td>
+                  {["Student", "Course", "Amount", "Method", "Status", "Actions"].map((h) => (
+                    <th
+                      key={h}
+                      className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                    >
+                      {h}
+                    </th>
+                  ))}
                 </tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                {payments.map((pay) => (
+                  <tr key={pay.payment_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                    <td className="px-5 py-3.5">
+                      <p className="font-semibold text-gray-900 dark:text-gray-100">
+                        {pay.user?.name ?? `User #${pay.user_id}`}
+                      </p>
+                      <p className="text-xs text-gray-400">{pay.user?.email}</p>
+                    </td>
+                    <td className="px-5 py-3.5 text-gray-700 dark:text-gray-300">
+                      {pay.course?.title ?? `Course #${pay.course_id}`}
+                    </td>
+                    <td className="px-5 py-3.5 font-semibold text-gray-900 dark:text-gray-100">
+                      {Number(pay.amount).toFixed(2)} {pay.currency}
+                    </td>
+                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                      {pay.payment_method}
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <span className={badge(statusColor(pay.status))}>{pay.status}</span>
+                    </td>
+                    <td className="px-5 py-3.5">
+                      <div className="flex gap-2">
+                        {pay.status !== "COMPLETED" && (
+                          <button
+                            onClick={() => updateStatus(pay.payment_id, "COMPLETED")}
+                            className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+                          >
+                            Approve
+                          </button>
+                        )}
+                        {pay.status === "PENDING" && (
+                          <button
+                            onClick={() => updateStatus(pay.payment_id, "FAILED")}
+                            className="text-xs text-amber-600 dark:text-amber-400 hover:underline font-medium"
+                          >
+                            Fail
+                          </button>
+                        )}
+                        <button
+                          onClick={() => handleDelete(pay.payment_id)}
+                          className="text-xs text-red-500 hover:underline font-medium"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {payments.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="text-center text-gray-400 py-12">
+                      No payments yet
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
