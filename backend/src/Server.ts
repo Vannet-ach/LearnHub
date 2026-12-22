@@ -19,10 +19,19 @@ import paymentsRouter from "./Router/payment.js";
 
 const app = express();
 
+// ១. អនុញ្ញាតឱ្យទាំង localhost និង Vercel ភ្ជាប់មកបាន (Fix CORS)
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://learn-hub-sg7j.vercel.app",
+  process.env.FRONTEND_URL,
+].filter(Boolean) as string[];
+
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:3000"],
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
@@ -34,20 +43,25 @@ app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 app.get("/", (_req: Request, res: Response) => res.send("✅ Server is running"));
 
-app.use("/users", usersRouter);
-app.use("/courses", coursesRouter);
-app.use("/lessons", lessonsRouter);
-app.use("/enrollments", enrollmentsRouter);
-app.use("/progress", progressRouter);
-app.use("/quizzes", quizzesRouter);
-app.use("/answers", answersRouter);
-app.use("/upload", uploadRouter);
-// ចុះឈ្មោះ Routes ថ្មីទាំង 5
-app.use("/categories", categoriesRouter);
-app.use("/quiz-attempts", quizAttemptsRouter);
-app.use("/reviews", reviewsRouter);
-app.use("/certificates", certificatesRouter);
-app.use("/payments", paymentsRouter);
+// ២. ភ្ជាប់ Routes ដោយមាន /api នៅខាងមុខ (ត្រូវគ្នាជាមួយ VITE_API_URL)
+const apiRouter = express.Router();
+apiRouter.use("/users", usersRouter);
+apiRouter.use("/courses", coursesRouter);
+apiRouter.use("/lessons", lessonsRouter);
+apiRouter.use("/enrollments", enrollmentsRouter);
+apiRouter.use("/progress", progressRouter);
+apiRouter.use("/quizzes", quizzesRouter);
+apiRouter.use("/answers", answersRouter);
+apiRouter.use("/upload", uploadRouter);
+apiRouter.use("/categories", categoriesRouter);
+apiRouter.use("/quiz-attempts", quizAttemptsRouter);
+apiRouter.use("/reviews", reviewsRouter);
+apiRouter.use("/certificates", certificatesRouter);
+apiRouter.use("/payments", paymentsRouter);
+
+app.use("/api", apiRouter);
+// ទុកផ្លូវដើមផង ការពារករណីកូដចាស់ហៅដោយគ្មាន /api
+app.use("/", apiRouter);
 
 // Global Error Handler
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
